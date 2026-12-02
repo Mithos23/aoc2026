@@ -7,11 +7,11 @@
 int main(int argc, char *argv[])
 {
    const std::unordered_map<char, int> distanceMap{{'r', 0}, 
-                                          {'o', 1},
-                                          {'y', 2},
-                                          {'g', 3},
-                                          {'b', 4},
-                                          {'v', 5}};
+                                                   {'o', 1},
+                                                   {'y', 2},
+                                                   {'g', 3},
+                                                   {'b', 4},
+                                                   {'v', 5}};
 
    std::unordered_map<char, int> countMap{{'r', 0}, 
                                           {'o', 0},
@@ -34,6 +34,7 @@ int main(int argc, char *argv[])
       } else {
          distance += 6;
       }
+
       position = destination;
 
       // count for part 2
