@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
       reordered_distance++;
    }
 
-   // loop over waypoints in reverse order to get the max
+   // loop over waypoints in reverse order to get the max distance
    // the excess variable is used to track entries we skip, in order to count the correct distance to waypoints of the next color
    for (char c : order) {
       if(countMap.at(c)) {
