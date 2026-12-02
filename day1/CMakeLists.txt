@@ -4,7 +4,7 @@ project(aoc2026)
 
 # Create a sources variable with a link to all cpp files to compile
 set(SOURCES
-    src/main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
 )
 
 # Add an executable with the above sources
@@ -14,5 +14,5 @@ add_executable(day1 ${SOURCES})
 # when running g++ these will be included as -I/directory/path/
 target_include_directories(day1
     PRIVATE 
-        ${PROJECT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
 )

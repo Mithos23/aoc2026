@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
    std::unordered_map<int, int> inMap;
 
    // open input file
-   std::ifstream input("testinput.txt");
+   std::ifstream input("../../day1/testinput.txt");
    if (!input.is_open()) {
         std::cerr << "Error opening the file!";
         return 1;
