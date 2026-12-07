@@ -2,6 +2,7 @@
 #include <functional>
 #include <iostream>
 #include <fstream>
+#include <queue>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -143,15 +144,37 @@ int main(int argc, char *argv[])
 
    int accumulator = 0;
    std::unordered_set<int> results;
+
    for (auto funcs : std::views::cartesian_product(instructions, instructions, instructions)) {
       int result = 0;
       std::apply([&result](auto&&... args) {(( args(result) ), ...);}, funcs);
-      if (!results.contains(result)) {
+      if (results.insert(result).second) {
          accumulator += result;
       }
-      results.insert(result);
+      
    }
 
-   std::cout << "Number of distinct results: " << results.size() << "\n" << "Sum of distinct results: " << accumulator << "\n";
+   std::cout << "Part 1:\n" << "Number of distinct results: " << results.size() << "\n" << "Sum of distinct results: " << accumulator << "\n";
+
+   // part 2
+   results.clear();
+   results.insert(0);
+   std::queue<int> queue;
+   queue.push(0);
+   accumulator = 0;
+
+   while (!queue.empty()) {
+      for(auto instruction : instructions) {
+         int result = queue.front();
+         instruction(result);
+         if(results.insert(result).second) {
+            queue.push(result);
+            accumulator += result;
+         };
+      }
+      queue.pop();
+   }
+
+   std::cout << "Part 2:\n" << "Number of distinct results: " << results.size() << "\n" << "Sum of distinct results: " << accumulator << "\n";
 }
 
