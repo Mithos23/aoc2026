@@ -42,7 +42,8 @@ class Graph {
                   }
 
                   for(int edge : _adjlist[bfsQueue.front().first]) {
-                     if (!visited.contains(edge)) {
+                     //only perform bfs until middle diagonal
+                     if (!visited.contains(edge) && bfsQueue.front().second+1 <= middleDist) {
                         bfsQueue.push({edge, bfsQueue.front().second+1});
                         visited.insert(edge);
                      }
